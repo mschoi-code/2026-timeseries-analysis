@@ -67,6 +67,8 @@ python -I scripts/fetch_kosis.py newlywed_children_by_duration
 python -I scripts/newlywed_cohorts.py
 ```
 
+E30은 이미 받은 결혼생활기간별 출생(DT_1B81A08)과 초혼 연령별 혼인(DT_1B83A06)으로 `python -I scripts/marriage_duration_births.py`를 실행해요.
+
 제안서가 정하지 않아서 SARIMAX 파트가 고른 설정이 있어요. 30~34세 여성은 연간 값을 7월에 두고 선형 보간했어요.
 이 선택이 결과에 영향을 줘요(d=1에서 선형 16.4%, 연간 계단 13.9%).
 
