@@ -52,6 +52,14 @@ python -I scripts/team_summary.py                  # E6: summary tables from 09/
 E7 이후 스크립트(`covid_catchup.py`, `marriage_cohorts.py`, `first_analysis.py` 등)의 실행 순서와 출력 번호는
 `decisions.md`의 각 실험 항목에 있어요.
 
+E26·E27은 출생 반등의 연령·출산순위·출생세대별 양상을 비교해요. KOSIS API 키를 설정한 뒤 아래 순서로 실행해요.
+
+```bash
+python -I scripts/fetch_kosis.py first_marriages_by_age remarriages_by_age divorces_by_age_duration births_by_marriage_duration newlywed_months_to_first_birth birth_order_single_age
+python -I scripts/rebound_patterns.py
+python -I scripts/birth_cohort_gaps.py
+```
+
 제안서가 정하지 않아서 SARIMAX 파트가 고른 설정이 있어요. 30~34세 여성은 연간 값을 7월에 두고 선형 보간했어요.
 이 선택이 결과에 영향을 줘요(d=1에서 선형 16.4%, 연간 계단 13.9%).
 

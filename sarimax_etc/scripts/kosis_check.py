@@ -14,7 +14,6 @@ sys.path.append(str(ROOT / "scripts"))
 from common import REP, DATA, RAW, load_monthly  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
-from realtime import scenarios  # noqa: E402
 
 pd.set_option("display.width", 170)
 NEW = RAW / "kosis_20261107"
@@ -96,6 +95,8 @@ def kitagawa(r0, r1, w0, w1):
 
 
 def main():
+    from realtime import scenarios
+
     m = load_monthly()
     W = women()
     R = national_rates()

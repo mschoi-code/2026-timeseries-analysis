@@ -16,6 +16,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 KEY = (Path.home() / ".config/api_keys/kosis").read_text().strip()
 TABLES = [  # (name, table id, period label as KOSIS meta gives it)
+    ("birth_order_single_age", "DT_1B80A01", "년"),
     ("births_by_marriage_duration", "DT_1B81A08", "년"),
     ("births_by_legal_marital_status", "DT_1B81A16", "년"),
     ("mean_age_at_birth_by_order", "DT_1B81A20", "년"),
