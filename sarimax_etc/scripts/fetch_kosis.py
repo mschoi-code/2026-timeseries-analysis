@@ -1,9 +1,10 @@
 """Download KOSIS tables through the OpenAPI, every item and class, chunked under the 40,000-cell limit per call.
 
 Reads the key from ~/.config/api_keys/kosis and never prints it or a request URL.
-Writes data/raw/kosis_api_<today>/<name>.csv (rows as KOSIS returns them). Run from sarimax_etc/: python -I scripts/fetch_kosis.py
+Writes data/raw/kosis_api_<today>/<name>.csv (rows as KOSIS returns them). Run from sarimax_etc/: python -I scripts/fetch_kosis.py [name ...]   (names limit the run to those tables)
 """
 import json
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -22,6 +23,9 @@ TABLES = [  # (name, table id, period label as KOSIS meta gives it)
     ("vital_events_monthly_by_province", "DT_1B8000G", "월"),
     ("labor_force_by_sex_age_monthly", "DT_1DA7012S", "월"),
     ("views_on_marriage", "DT_1SSFA060R", "2년"),
+    ("divorces_by_age_duration", "DT_1B85008", "년"),  # E24, from 2026-11-13
+    ("first_marriages_by_age", "DT_1B83A06", "년"),
+    ("remarriages_by_age", "DT_1B83A07", "년"),
 ]
 CODE = {"년": "Y", "월": "M", "2년": "F"}
 MAX_CELLS = 39000
@@ -76,6 +80,8 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     summary = []
     for name, tbl, se in TABLES:
+        if sys.argv[1:] and name not in sys.argv[1:]:
+            continue
         D, info = fetch(name, tbl, se)
         D.to_csv(out / f"{name}.csv", index=False, encoding="utf-8")
         summary.append(info)
