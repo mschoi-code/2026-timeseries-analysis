@@ -60,6 +60,13 @@ python -I scripts/rebound_patterns.py
 python -I scripts/birth_cohort_gaps.py
 ```
 
+E29는 신혼부부통계(KOSIS DT_1NW2015, 2026-11-30 API로 받음)로 혼인 코호트별 자녀 보유 비율을 비교해요.
+
+```bash
+python -I scripts/fetch_kosis.py newlywed_children_by_duration
+python -I scripts/newlywed_cohorts.py
+```
+
 제안서가 정하지 않아서 SARIMAX 파트가 고른 설정이 있어요. 30~34세 여성은 연간 값을 7월에 두고 선형 보간했어요.
 이 선택이 결과에 영향을 줘요(d=1에서 선형 16.4%, 연간 계단 13.9%).
 

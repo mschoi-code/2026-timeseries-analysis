@@ -21,6 +21,7 @@ TABLES = [  # (name, table id, period label as KOSIS meta gives it)
     ("births_by_legal_marital_status", "DT_1B81A16", "년"),
     ("mean_age_at_birth_by_order", "DT_1B81A20", "년"),
     ("newlywed_months_to_first_birth", "DT_1NW2019", "년"),
+    ("newlywed_children_by_duration", "DT_1NW2015", "년"),  # E29
     ("vital_events_monthly_by_province", "DT_1B8000G", "월"),
     ("labor_force_by_sex_age_monthly", "DT_1DA7012S", "월"),
     ("views_on_marriage", "DT_1SSFA060R", "2년"),
