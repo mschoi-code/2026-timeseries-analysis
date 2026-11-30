@@ -1,4 +1,4 @@
-"""E27. Compare first and second birth gaps with the intermediate marriage cohorts."""
+"""E28. Compare first and second birth gaps with the intermediate marriage cohorts."""
 import sys
 from pathlib import Path
 

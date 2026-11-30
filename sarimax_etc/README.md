@@ -52,7 +52,7 @@ python -I scripts/team_summary.py                  # E6: summary tables from 09/
 E7 이후 스크립트(`covid_catchup.py`, `marriage_cohorts.py`, `first_analysis.py` 등)의 실행 순서와 출력 번호는
 `decisions.md`의 각 실험 항목에 있어요.
 
-E26·E27은 출생 반등의 연령·출산순위·출생세대별 양상을 비교해요. KOSIS API 키를 설정한 뒤 아래 순서로 실행해요.
+E27·E28은 출생 반등의 연령·출산순위·출생세대별 양상을 비교해요. KOSIS API 키를 설정한 뒤 아래 순서로 실행해요.
 
 ```bash
 python -I scripts/fetch_kosis.py first_marriages_by_age remarriages_by_age divorces_by_age_duration births_by_marriage_duration newlywed_months_to_first_birth birth_order_single_age
