@@ -6,5 +6,6 @@ Thumbs.db
 .venv/
 venv/
 .env
-sarimax_etc/data/raw/
+sarimax_etc/data/raw/*
+!sarimax_etc/data/raw/kosis_20261107/
 sarimax_etc/reports/
