@@ -1,0 +1,11 @@
+kind,setting,d,input,n_d1_better,verdict
+differencing,a,,none,5.0,둘을 나란히
+differencing,a,,9~32,5.0,둘을 나란히
+differencing,b,,none,5.0,둘을 나란히
+differencing,b,,9~32,6.0,둘을 나란히
+differencing,c,,none,5.0,둘을 나란히
+differencing,c,,9~32,4.0,둘을 나란히
+start,,d=1,none,,"2005-01 유지, 1991-01은 민감도"
+start,,d=1,9~32,,"2005-01 유지, 1991-01은 민감도"
+start,,d=0,none,,"2005-01 유지, 1991-01은 민감도"
+start,,d=0,9~32,,"2005-01 유지, 1991-01은 민감도"
