@@ -1,0 +1,27 @@
+model,period,MAPE_pct,mean_origin_RMSE_births
+naive,normal,9.923,2708.128
+OLS-A,normal,21.959,5412.44
+OLS-B,normal,9.919,2686.72
+OLS-C,normal,9.247,2508.712
+AR2-A,normal,6.774,1966.222
+AR2-B,normal,6.37,1817.049
+AR2-C,normal,6.085,1732.421
+naive,rebound,8.294,2070.641
+OLS-A,rebound,5.792,1566.85
+OLS-B,rebound,16.079,3545.873
+OLS-C,rebound,13.253,2960.349
+AR2-A,rebound,8.107,2000.653
+AR2-B,rebound,10.003,2374.357
+AR2-C,rebound,8.725,2103.285
+SARIMA,normal,3.963,1152.45
+SARIMA,rebound,9.521,2291.119
+SARIMAX 12-35,normal,4.227,1236.689
+SARIMAX 12-35,rebound,9.461,2277.27
+SARIMAX 9-32,normal,4.574,1274.55
+SARIMAX 9-32,rebound,6.002,1452.173
+HW multiplicative,normal,4.78,1476.66
+VAR-1 dummy,normal,5.883,1625.224
+VARX-2 dummy,normal,6.094,1640.572
+HW multiplicative,rebound,10.45,2496.38
+VAR-1 dummy,rebound,8.198,1982.366
+VARX-2 dummy,rebound,7.893,1907.831
