@@ -28,6 +28,9 @@ TABLES = [  # (name, table id, period label as KOSIS meta gives it)
     ("divorces_by_age_duration", "DT_1B85008", "년"),  # E24, from 2026-11-13
     ("first_marriages_by_age", "DT_1B83A06", "년"),
     ("remarriages_by_age", "DT_1B83A07", "년"),
+    ("divorces_by_minor_children", "DT_1B85007", "년"),  # E31
+    ("divorces_by_type", "DT_1B85005", "년"),  # E31
+    ("remarriages_after_divorce", "DT_1B83A13", "년"),  # E31
 ]
 CODE = {"년": "Y", "월": "M", "2년": "F"}
 MAX_CELLS = 39000
