@@ -205,7 +205,7 @@ def block_lags():
     return pd.DataFrame(rows), pd.DataFrame(shapes)
 
 
-def scenarios(lo, hi, women=True, calendar=True):
+def scenarios(lo, hi, women=True, calendar=True, rates=(("hold", 0.0), ("decline", -0.05))):
     """Marriage rate (hold, -5%/year) x population (projected, frozen at 2026-07), refit through 2026-07."""
     p = pd.read_csv(DATA / "성_및_연령별_추계인구_1세별_5세별_전국.csv", header=None, dtype=str)
     years = p.iloc[2, 1:].astype(int).values
@@ -220,7 +220,7 @@ def scenarios(lo, hi, women=True, calendar=True):
     out, coef = [], []
     for d, spec in (("d=1", D1), ("d=0", D0)):
         base = None
-        for rname, g in (("hold", 0.0), ("decline", -0.05)):
+        for rname, g in rates:
             for pname, frozen in (("projected", False), ("frozen", True)):
                 ext = m.marr.copy()
                 for i, t in enumerate(fut_m):
