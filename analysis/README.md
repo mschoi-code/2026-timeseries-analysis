@@ -33,3 +33,15 @@ OLS와 AR2는 팀의 회귀 코드로 재실행했다. A는 추세와 월 더미
 
 - E48: 국민건강보험공단, 「국민건강보험공단_임신출산 바우처 지역별 신청건수」, 공공데이터포털, https://www.data.go.kr/data/15122568/fileData.do (2026-12-04 다운로드). `sarimax_etc/data/raw/nhis_20261204/`에 XLSX와 시트별 CSV로 두며 이 폴더는 git에 올리지 않는다. E48에 쓴 전국 월별 합계는 [e48_voucher_monthly.csv](e48_voucher_monthly.csv)에 있다.
 - E49: KOSIS 시도/초혼연령별 혼인(DT_1B83A06), 시도/재혼연령별 혼인(DT_1B83A07), 2026-11-13 API로 받음.
+
+## 발표용 그림 (E37–E49)
+
+중간발표 자료의 그래프 양식(`slide_style.py`)으로 그린 그림이에요. 저장된 CSV만 읽고 모델을 다시 맞추지 않아요.
+
+| 스크립트 | 실험 | 실행 |
+|---|---|---|
+| `fig_window.py` | E37·E38·E41·E43·E46·E47 | `python -I analysis/fig_window.py` |
+| `fig_replication.py` | E39·E40·E44 | `python -I analysis/fig_replication.py` |
+| `fig_outlook.py` | E42·E48·E49 | `python -I analysis/fig_outlook.py` |
+
+그림은 `analysis/figures/`에 저장돼요. E45 그림은 `feat/timesfm` 브랜치의 `timesfm_e45/figures/`에 있어요.
