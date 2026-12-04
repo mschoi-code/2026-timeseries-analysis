@@ -29,12 +29,16 @@ OLS와 AR2는 팀의 회귀 코드로 재실행했다. A는 추세와 월 더미
 
 재생성 명령은 `python -I analysis/e37_e38_e41.py`이다(저장된 예측만 다시 집계하려면 `--summary-only`). 반등 직전인 2023년 10월까지의 자료에서 9~32개월 창은 두 차수 모두 AIC가 가장 낮았다([E37](e37_aic.csv)). 시도한 창 8개를 함께 검정해도 차분 1회 모형의 반등기 이득은 유지됐다(SPA p < .001, 목표 월 기준 3.8%p, 95% 구간 2.5~5.3, [E38](e38_spa.csv)). 9~11개월과 12~32개월 어느 한쪽만으로는 이 이득이 나오지 않았다([E41](e41_split.csv)). 2020년 12월에 시작하는 구간에서는 혼인을 넣으면 오차가 커졌다.
 
+## 중간발표 리뷰 대응 (E50–E54)
+
+창을 그 시점까지 채점된 예측으로만 골라도 차분 1회 모형의 반등기 이득은 남았다(2.43%p, 95% 구간 1.59~3.38, [E50](e50_summary.csv)). 후보를 시작 0~18개월 × 길이 6~36개월의 미리 정한 격자 35개로 바꾸고 규칙으로 고르면 이득은 과거 예측 오차 기준 3.66%p, AIC 기준 1.18%p였다([E54](e54_summary.csv), 재생성 `python -I analysis/e54.py`, 약 1분). 창 길이 12개월과 24개월의 우열은 차수와 시작 시점에 따라 달랐다([E53](e53_length.csv)). 2031년 전망 차이의 61%는 혼인 경로, 32%는 모델 선택에서 나왔다([E51](e51_shares.csv)). 2019→2025 혼인 증가는 인구 규모가 아니라 혼인율 상승에서 나왔다(E52, `sarimax_etc/scripts/e52.py`). 2026-11~2027-10 고정 예측은 [e50_frozen.csv](e50_frozen.csv)에 있고 실적이 공표되면 채점한다.
+
 ## 추가 자료 출처
 
 - E48: 국민건강보험공단, 「국민건강보험공단_임신출산 바우처 지역별 신청건수」, 공공데이터포털, https://www.data.go.kr/data/15122568/fileData.do (2026-12-04 다운로드). `sarimax_etc/data/raw/nhis_20261204/`에 XLSX와 시트별 CSV로 두며 이 폴더는 git에 올리지 않는다. E48에 쓴 전국 월별 합계는 [e48_voucher_monthly.csv](e48_voucher_monthly.csv)에 있다.
 - E49: KOSIS 시도/초혼연령별 혼인(DT_1B83A06), 시도/재혼연령별 혼인(DT_1B83A07), 2026-11-13 API로 받음.
 
-## 발표용 그림 (E37–E52)
+## 발표용 그림 (E37–E54)
 
 중간발표 자료의 그래프 양식(`slide_style.py`)으로 그린 그림이에요. 저장된 CSV만 읽고 모델을 다시 맞추지 않아요.
 
@@ -43,6 +47,6 @@ OLS와 AR2는 팀의 회귀 코드로 재실행했다. A는 추세와 월 더미
 | `fig_window.py` | E37·E38·E41·E43·E46·E47 | `python -I analysis/fig_window.py` |
 | `fig_replication.py` | E39·E40·E44 | `python -I analysis/fig_replication.py` |
 | `fig_outlook.py` | E42·E48·E49 | `python -I analysis/fig_outlook.py` |
-| `fig_review.py` | E50·E51·E52·E53 (한국어 라벨; E52 표는 git에 없어서 `sarimax_etc/scripts/e52.py`로 먼저 만들어요) | `python -I analysis/fig_review.py` |
+| `fig_review.py` | E50·E51·E52·E53·E54 (한국어 라벨; E52 표는 git에 없어서 `sarimax_etc/scripts/e52.py`로 먼저 만들어요) | `python -I analysis/fig_review.py` |
 
 그림은 `analysis/figures/`에 저장돼요. E45 그림은 `feat/timesfm` 브랜치의 `timesfm_e45/figures/`에 있어요.

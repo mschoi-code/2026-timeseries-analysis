@@ -181,8 +181,59 @@ def e53_length():
     return ss.save(fig, "e53_window_length")
 
 
+# ---------- E54 ----------
+
+def e54_rules():
+    s = pd.read_csv(DATA / "e54_summary.csv")
+    s = s[s["period"] == REBOUND].set_index(["d", "rule"])
+    fixed = pd.read_csv(DATA / "e38_spa.csv")
+    fixed = fixed[fixed["period"] == REBOUND].set_index("order")
+    check(s.loc[("d=1", "A"), "gain"], 3.66, "E54 d=1 A gain")
+    check(s.loc[("d=1", "B"), "gain"], 1.18, "E54 d=1 B gain")
+    assert (s["ci_lo"] > 0).all()  # title: every rule keeps a rebound gain
+
+    pick = lambda d, r: s.loc[(d, r), "picks"].split(";")[0].split(" x")[0].replace("~", "–")
+    kinds = [("none", "혼인 없음", ss.BASELINE), ("A", "규칙 A: 과거 예측 오차", ss.MARRIAGE),
+             ("B", "규칙 B: AIC", ss.OTHER), ("fixed", "9–32개월 고정", ss.NAVY)]
+    fig, ax = ss.figure(horizontal=True)
+    right = second_panel(fig, ax, sharey=ax)
+    heading(fig, f"격자에서 규칙으로 골라도 반등기 이득이 남음 (d=1: A {s.loc[('d=1', 'A'), 'gain']:+.2f}%p, "
+                 f"B {s.loc[('d=1', 'B'), 'gain']:+.2f}%p)")
+    ticks = []
+    for g, d in enumerate(["d=1", "d=0"]):
+        for i, (kind, label, color) in enumerate(kinds):
+            y = g * 5 + i
+            if kind == "none":
+                mape, gain = s.loc[(d, "A"), "mape_none"], None
+            elif kind == "fixed":
+                f = fixed.loc[d]
+                mape = s.loc[(d, "A"), "mape_none"] - f["gain_9_32_by_origin"]
+                gain, lo, hi = f["gain_9_32"], f["ci_lo"], f["ci_hi"]
+            else:
+                r = s.loc[(d, kind)]
+                mape, gain, lo, hi = r["mape_selected"], r["gain"], r["ci_lo"], r["ci_hi"]
+                label = f"{label} ({pick(d, kind)})"
+            bar = ax.barh(y, mape, height=0.7, color=color)
+            ss.value_labels(ax, bar, unit="%")
+            ticks.append((y, f"{d}  {label}" if kind == "none" else label))
+            if gain is not None:
+                ss.interval(right, [y], [lo], [hi], center=[gain], color=color)
+                right.text(hi, y, f"  {pct_p(gain)}", va="center", ha="left", color=ss.BODY, fontsize=10)
+    zero_line(right)
+    ax.set_yticks([y for y, _ in ticks], [t for _, t in ticks])
+    ax.set_ylim(8.7, -0.7)
+    ax.set_xlim(0, 11.5)
+    ax.set_xlabel("반등기 MAPE (%)", color=ss.MUTED)
+    right.tick_params(labelleft=False)
+    right.set_xlim(-1.5, 8.5)
+    right.set_xlabel("이득 (%p, 목표 월 기준, 95% 구간)", color=ss.MUTED)
+    panel_title(ax, "반등기 MAPE")
+    panel_title(right, "혼인 없음 대비 이득")
+    return ss.save(fig, "e54_grid_rules")
+
+
 if __name__ == "__main__":
     with mpl.rc_context({"font.family": [ss.FONT, "DejaVu Sans"], "font.size": 11,
                          "axes.unicode_minus": False}):
-        for make in [e50_rebound, e51_shares, e52_split, e53_length]:
+        for make in [e50_rebound, e51_shares, e52_split, e53_length, e54_rules]:
             print(make())
