@@ -43,6 +43,6 @@ OLS와 AR2는 팀의 회귀 코드로 재실행했다. A는 추세와 월 더미
 | `fig_window.py` | E37·E38·E41·E43·E46·E47 | `python -I analysis/fig_window.py` |
 | `fig_replication.py` | E39·E40·E44 | `python -I analysis/fig_replication.py` |
 | `fig_outlook.py` | E42·E48·E49 | `python -I analysis/fig_outlook.py` |
-| `fig_review.py` | E50·E51·E52 (한국어 라벨; E52 표는 git에 없어서 `sarimax_etc/scripts/e52.py`로 먼저 만들어요) | `python -I analysis/fig_review.py` |
+| `fig_review.py` | E50·E51·E52·E53 (한국어 라벨; E52 표는 git에 없어서 `sarimax_etc/scripts/e52.py`로 먼저 만들어요) | `python -I analysis/fig_review.py` |
 
 그림은 `analysis/figures/`에 저장돼요. E45 그림은 `feat/timesfm` 브랜치의 `timesfm_e45/figures/`에 있어요.

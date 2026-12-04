@@ -148,8 +148,41 @@ def e52_split():
     return ss.save(fig, "e52_size_rate_split")
 
 
+# ---------- E53 ----------
+
+def e53_length():
+    t = pd.read_csv(DATA / "e53_length.csv")
+    t = t[t["period"] == REBOUND].set_index(["order", "start"])
+    check(t.loc[("d=1", 9), "mape_12"], 7.16, "E53 d=1 9~20")
+    check(t.loc[("d=1", 12), "diff_12_minus_24"], -1.12, "E53 d=1 start 12 diff")
+    check(t.loc[("d=0", 9), "mape_12"], 5.75, "E53 d=0 9~20")
+    assert (t.loc["d=0", "ci_hi"] < 0).all()  # title: d=0 12 months better at every start
+    assert not (t.loc["d=1", "ci_lo"] > 0).all() and not (t.loc["d=1", "ci_hi"] < 0).all()  # title: d=1 depends
+
+    fig, ax = ss.figure(horizontal=True)
+    right = second_panel(fig, ax, sharey=ax)
+    heading(fig, "반등기: d=0은 12개월 창이 모든 시작에서 나음, d=1은 시작 시점에 따라 다름")
+    for panel, d in ((ax, "d=1"), (right, "d=0")):
+        none = t.loc[(d, 9), "mape_none"]
+        panel.axvline(none, color=ss.BASELINE, linewidth=1.2, linestyle="--")
+        panel.text(none, -0.55, f" 혼인 없음 {none:.2f}%", color=ss.MUTED, fontsize=10, va="bottom")
+        for i, s in enumerate((9, 12, 14)):
+            for j, (col, label, color) in enumerate([("mape_12", "12개월", ss.OTHER), ("mape_24", "24개월", ss.MARRIAGE)]):
+                bar = panel.barh(i + (j - 0.5) * 0.36, t.loc[(d, s), col], height=0.34, color=color,
+                                 label=label if i == 0 else None)
+                ss.value_labels(panel, bar, unit="%")
+        panel.set_xlim(0, 12.5)
+        panel.set_xlabel("반등기 MAPE (%)", color=ss.MUTED)
+        panel_title(panel, d)
+    ax.set_yticks(range(3), [f"시작 {s}개월\n({s}~{s + 11} / {s}~{s + 23})" for s in (9, 12, 14)])
+    ax.set_ylim(2.6, -0.8)
+    right.tick_params(labelleft=False)
+    ss.legend(ax, ncol=2)
+    return ss.save(fig, "e53_window_length")
+
+
 if __name__ == "__main__":
     with mpl.rc_context({"font.family": [ss.FONT, "DejaVu Sans"], "font.size": 11,
                          "axes.unicode_minus": False}):
-        for make in [e50_rebound, e51_shares, e52_split]:
+        for make in [e50_rebound, e51_shares, e52_split, e53_length]:
             print(make())
