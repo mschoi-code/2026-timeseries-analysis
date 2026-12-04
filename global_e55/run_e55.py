@@ -230,7 +230,9 @@ if __name__ == "__main__":
     for r in res[0][2].itertuples():  # baselines must reproduce E10, or the comparison is off
         assert np.allclose((r.mape, r.rmse, r.bias), EXPECTED[(2, r.name, r.period)], atol=1e-3), r
     with ProcessPoolExecutor(a.workers, mp_context=mp.get_context("spawn")) as ex:  # spawn: CUDA in child processes
-        res += list(ex.map(run, jobs))
+        for i, r in enumerate(ex.map(run, jobs), 1):
+            res.append(r)
+            print(f"PROGRESS: {i}/{len(jobs)}", flush=True)
     OUT.mkdir(exist_ok=True)
     tag = "smoke" if a.smoke else "e55"
     for k, i in (("by_origin", 0), ("by_h", 1), ("summary", 2)):
