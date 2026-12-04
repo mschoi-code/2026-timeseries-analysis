@@ -113,7 +113,7 @@ def e48():
 
     # (c) SARIMAX - voucher difference by lag
     sm = sm.sort_index(ascending=False)
-    fig, ax = ss.figure("Only lag 6 ties; lags 5 and 7 are worse for the voucher",
+    fig, ax = ss.figure("Voucher ties at lag 6, loses at lag 5; lag 7 is unclear",
                         "MAPE difference SARIMAX − voucher (pp), 95% interval; positive = voucher better",
                         horizontal=True)
     for pos, (lag, row) in enumerate(sm.iterrows()):
