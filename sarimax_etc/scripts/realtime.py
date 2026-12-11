@@ -83,6 +83,9 @@ def frames(model, o, months=12):
     kind = model.get("kind")
     if kind == "win":
         cols["marr"] = window(model["lo"], model["hi"], extend_marr(known_to, end)).reindex(idx)
+    elif kind == "wins":  # several windows as separate terms (E41)
+        for lo, hi in model["wins"]:
+            cols[f"marr{lo}"] = window(lo, hi, extend_marr(known_to, end)).reindex(idx)
     elif kind == "almon":
         for k, v in almon(model["lo"], model["hi"], 2, extend_marr(known_to, end)).items():
             cols[k] = v.reindex(idx)

@@ -1,0 +1,5 @@
+order,window,path_gap,m1_width_hold,m2_width_hold,wider_method,wider_width,verdict,hold_median_vs_point_pct,any_median_off_2pct,paths_median_off_2pct
+d=1,9~32,74480.24644329102,107496.84816308194,174091.3204715413,method 2,174091.3204715413,paths not distinguishable by the forecast,-1.923349729975543,False,
+d=0,9~32,82818.16939646972,145559.81449624652,50713.597301829956,method 1,145559.81449624652,paths not distinguishable by the forecast,0.1513230635903806,False,
+d=1,12~35,31096.84482842771,102701.01717109486,171727.04429278208,method 2,171727.04429278208,paths not distinguishable by the forecast,-1.9890153592817317,False,
+d=0,12~35,54603.61849023227,158987.3804415593,54704.37667652825,method 1,158987.3804415593,paths not distinguishable by the forecast,0.09653933344895282,False,
