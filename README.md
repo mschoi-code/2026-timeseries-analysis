@@ -11,6 +11,7 @@
 | `var/` | VAR / VARX (출생 + 혼인 공동 예측) |
 | `sarimax_etc/` | SARIMA / SARIMAX 및 추가 실험 |
 | `newlywed_decomp/` | 신혼부부 이혼·재혼 보정, 출생 5요인 분해 (중간발표 2.1~2.4) |
+| `evaluation/` | 공통 평가 함수: 모든 모델을 같은 기준점·공표 지연·지표로 평가 (`evaluation/README.md`) |
 | `data/` | KOSIS 원자료 (월간 인구동향 출생·혼인, 성·연령별 추계인구) |
 
 ## 공통 평가 조건
