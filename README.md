@@ -10,6 +10,7 @@
 | `holt_winter/` | Holt-Winters (곱셈형, 로그 + 가산형 등 후보 비교, 공표 지연 0·2개월) |
 | `var/` | VAR / VARX (출생 + 혼인 공동 예측) |
 | `sarimax_etc/` | SARIMA / SARIMAX 및 추가 실험 |
+| `newlywed_decomp/` | 신혼부부 이혼·재혼 보정, 출생 5요인 분해 (중간발표 2.1~2.4) |
 | `timesfm_e45/` | TimesFM 사전학습 모델 비교 (E45, `timesfm_e45/README.md`) |
 | `evaluation/` | 공통 평가 함수: 모든 모델을 같은 기준점·공표 지연·지표로 평가 (`evaluation/README.md`) |
 | `data/` | KOSIS 원자료 (월간 인구동향 출생·혼인, 성·연령별 추계인구) |
@@ -28,6 +29,7 @@
 - `ols_ar2/`: 폴더 안에서 `python ols_ar2_regression.py` (같은 폴더의 `출생아수_혼인건수_월별.csv` 사용)
 - `holt_winter/`: 폴더 안에서 각 스크립트 실행 (`../data/` 원자료 사용)
 - `var/`: 폴더 안의 `README.md` 참고 (`data/monthly.csv` 포함)
+- `newlywed_decomp/`: 폴더 안의 `README.md` 참고 (`data/` 포함)
 - `sarimax_etc/`: 폴더 안의 `README.md` 참고. 루트의 `data/` 두 파일을 `sarimax_etc/data/raw/`에 복사한 뒤 `src/01_box_jenkins.py`, `src/02_normal_period.py` 순서로 실행
 
 필요 패키지: `numpy`, `pandas`, `statsmodels`, `matplotlib`, `timesfm` 3.0.2 (`timesfm_e45/`만, `torch` 필요)
