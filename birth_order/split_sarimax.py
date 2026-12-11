@@ -44,7 +44,7 @@ class Part:
     def _X(self, data, end):
         X = self.exog(data, end).to_frame("x")
         for k, f in self.extra.items():
-            X[k] = f(end).reindex(X.index)
+            X[k] = f(data, end).reindex(X.index)
         return X  # exog(data, end) -> Series indexed to `end`
 
     def _y(self, data):
@@ -70,8 +70,8 @@ class Split:
         self.name = f"split first+second ({driver} {lo}~{hi})"
         self.first = Part("first", lambda d, end: newlywed(extend_marr(d.marr, end), *NW).reindex(
             pd.date_range(TRAIN_START, end, freq="MS")), spec=spec1)
-        start2 = SECOND_START + mo(months=hi) if driver == "first" else TRAIN_START  # first births start 2005.01, so the window is complete from here
-        src = (lambda d, end: d["first"]) if driver == "first" else (lambda d, end: extend_marr(d.marr, end))
+        start2 = TRAIN_START if driver == "marr" else SECOND_START + mo(months=hi)  # first births start 2005.01, so the window is complete from here
+        src = (lambda d, end: extend_marr(d.marr, end)) if driver == "marr" else (lambda d, end: d[driver])  # driver: "marr" or a birth column
         self.second = Part("second", lambda d, end: window_log_mean(src(d, end), lo, hi, end).reindex(
             pd.date_range(start2, end, freq="MS")), start2, spec2)
         assert driver == "marr" or lo >= 15, "lower bound must exceed the 14 forecast steps so first births are always observed"
@@ -90,7 +90,7 @@ def load_all(fake=False):
     else:
         o = pd.read_csv(ROOT / "birth_order" / "data" / "monthly_order.csv", dtype={"t": str})
         o.index = pd.to_datetime(o.t.str.slice(0, 7), format="%Y.%m")
-        d = d.join(o[["first", "second"]].astype(float), how="left")
+        d = d.join(o[[c for c in o.columns if c != "t"]].astype(float), how="left")
         gap = (d["first"] + d["second"] - d.births).abs() / d.births
         print(f"first + second vs total births: max gap {gap.max() * 100:.2f}%")
     return d
@@ -129,7 +129,34 @@ def policy(order):
     """Monthly national cash per baby (million won, birth-month rates), known in advance: announced before each start."""
     t = pd.read_csv(ROOT / "birth_order" / "data" / "policy_cash.csv", parse_dates=["start"]).set_index("start")
     col = "first_won" if order == "first" else "second_won"
-    def f(end):
+    def f(data, end):
         idx = pd.date_range("1981-01-01", end, freq="MS")
         return (t[col].reindex(idx, method="ffill").fillna(0) / 1e6).rename(order)
     return f
+
+
+VINTAGE = pd.Timestamp("2023-12-01")  # KOSIS projection (2022-based) published December 2023, same vintage as the team file
+
+
+def women_28_35():
+    """log women aged 28~35 (sum of 28, 29, 30~34, 35), annual value on July 1, linear between (team convention)."""
+    p = pd.read_csv(ROOT / "birth_order" / "data" / "women_28_35_projection.csv")
+    years = [c for c in p.columns if c.isdigit()]
+    w = p[years].astype(float).sum()
+    w.index = pd.to_datetime([f"{y}-07-01" for y in years])
+    return np.log(w.reindex(pd.date_range(w.index[0], w.index[-1], freq="MS")).interpolate("linear"))
+
+
+LOG_W = women_28_35()
+
+
+def women_safe(data, end):
+    """Team's women='safe': before the projection vintage, extend the last known value by its last 12-month slope."""
+    known_to = data.index[-1]
+    idx = pd.date_range(TRAIN_START, end, freq="MS")
+    out = LOG_W.reindex(idx).copy()
+    if known_to + mo(months=2) < VINTAGE:  # origin = known_to + 2 months
+        slope = (LOG_W[known_to] - LOG_W[known_to - mo(months=12)]) / 12
+        future = idx[idx > known_to]
+        out[future] = LOG_W[known_to] + slope * np.arange(1, len(future) + 1)
+    return out

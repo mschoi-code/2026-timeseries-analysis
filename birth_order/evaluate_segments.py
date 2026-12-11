@@ -1,6 +1,6 @@
 """Team six-segment evaluation (2-month publication lag): official normal (8 December origins, refit) + four frozen 20-origin
 segments (2015-12, 2017-08, 2019-04, 2020-12 starts) + rebound (frozen at 2023-12). Run from the repo root:
-    python birth_order/evaluate_segments.py          # team main vs split vs split + policy cash
+    python birth_order/evaluate_segments.py          # team main vs split versions 0, A, B, A+B, and 0 + policy cash
     python birth_order/evaluate_segments.py grid     # second+ window grid on the 5 pre-rebound segments only
 """
 import itertools
@@ -15,7 +15,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "birth_order"), str(ROOT / "evaluation"), str(ROOT / "sarimax_etc" / "src")]
 from harness import NORMAL, extend_marr, mo, newlywed  # noqa: E402
-from split_sarimax import TRAIN_START, Part, Split, load_all, policy  # noqa: E402
+from split_sarimax import TRAIN_START, Part, Split, load_all, policy, women_safe  # noqa: E402
 from check import Sarimax  # noqa: E402
 
 warnings.filterwarnings("ignore")
@@ -47,11 +47,32 @@ def split(lo=36, hi=59, driver="first", with_policy=False):
     return m
 
 
-def main_job(k):
-    m = [Sarimax("team main: total <- marr 0~47", (0, 47)), split(), split(with_policy=True)][k]
+def version(v):
+    """Second+ input. 0: first births 36~59; A: first births 36~59 to mothers aged 23~32; B: women aged 28~35;
+    A+B: both; 0+cash: version 0 with the national cash-per-baby variable in both equations."""
+    if v == "team":
+        return Sarimax("team main: total <- marr 0~47", (0, 47))
+    m = split(36, 59, "first_23_32" if v in ("A", "A+B") else "first", with_policy=(v == "0+cash"))
+    if v == "B":
+        m.second = Part("second", women_safe, TRAIN_START)
+    if v == "A+B":
+        m.second.extra = {"women": women_safe}
+    m.name = f"split {v}"
+    return m
+
+
+VERSIONS = ["team", "0", "A", "B", "A+B", "0+cash"]
+
+
+def main_job(v):
+    m = version(v)
     r = segs(m, ALL)
-    r["S5"] = np.mean([v for n, v in r.items() if n != "rebound"])
+    r["S5"] = np.mean([x for n, x in r.items() if n != "rebound"])
     r["model"] = m.name
+    if v != "team":  # coefficients of the second+ (and cash) inputs, fit through 2023-10 as in the rebound
+        st = version(v).fit(d[: pd.Timestamp("2023-10-01")])
+        r["coefs"] = "; ".join(f"{part}.{k} {s.params[k]:.3f} (se {s.bse[k]:.3f})" for part, s in zip(("first", "second"), st)
+                               for k in s.model.exog_names if k != "x" or part == "second")
     return r
 
 
@@ -75,6 +96,7 @@ if __name__ == "__main__":
         print(G.round(2).to_string(index=False))
     else:
         with ProcessPoolExecutor(2) as ex:
-            T = pd.DataFrame(list(ex.map(main_job, range(3)))).set_index("model")
+            T = pd.DataFrame(list(ex.map(main_job, VERSIONS))).set_index("model")
         T.to_csv(out / "segments.csv")
         print(T[list(ALL) + ["S5"]].round(2).to_string())
+        print(T["coefs"].dropna().to_string())
