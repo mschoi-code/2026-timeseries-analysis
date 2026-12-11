@@ -8,3 +8,4 @@ venv/
 .env
 sarimax_etc/data/raw/
 sarimax_etc/reports/
+newlywed_decomp/results/
