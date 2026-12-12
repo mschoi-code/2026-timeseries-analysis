@@ -12,6 +12,7 @@
 | `sarimax_etc/` | SARIMA / SARIMAX 및 추가 실험 |
 | `newlywed_decomp/` | 신혼부부 이혼·재혼 보정, 출생 5요인 분해 (중간발표 2.1~2.4) |
 | `window_0_47months/` | 혼인 창을 평시 성적만으로 골라도 0~47개월이 나오는지 확인 |
+| `official_compare/` | 통계청 장래인구추계(2023.12)와 주 모델 비교 (7월~6월 연간 기준) |
 | `evaluation/` | 공통 평가 함수: 모든 모델을 같은 기준점·공표 지연·지표로 평가 (`evaluation/README.md`) |
 | `data/` | KOSIS 원자료 (월간 인구동향 출생·혼인, 성·연령별 추계인구) |
 
@@ -31,6 +32,7 @@
 - `var/`: 폴더 안의 `README.md` 참고 (`data/monthly.csv` 포함)
 - `newlywed_decomp/`: 폴더 안의 `README.md` 참고 (`data/` 포함)
 - `window_0_47months/`: 저장소 루트에서 `python window_0_47months/select_window.py`
+- `official_compare/`: 저장소 루트에서 `python official_compare/compare_official.py`
 - `sarimax_etc/`: 폴더 안의 `README.md` 참고. 루트의 `data/` 두 파일을 `sarimax_etc/data/raw/`에 복사한 뒤 `src/01_box_jenkins.py`, `src/02_normal_period.py` 순서로 실행
 
 필요 패키지: `numpy`, `pandas`, `statsmodels`, `matplotlib`, `scikit-learn`
