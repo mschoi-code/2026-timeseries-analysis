@@ -6,6 +6,7 @@ shifted back by the lag window). Run from the repo root:
     python birth_order/three_way.py housing    # apartment price lag grid in the second-birth equation, then checks (~2 min)
     python birth_order/three_way.py housing2   # the same grid in the first and third+ equations (~5 min)
     python birth_order/three_way.py structures # housing in none / second+third+ / all parts, windows locked (~2 min)
+    python birth_order/three_way.py real       # robustness: CPI-deflated prices, fixed windows and a re-run grid (~5 min)
 """
 import math
 import sys
@@ -263,3 +264,46 @@ if __name__ == "__main__" and sys.argv[1:] == ["structures"]:
     print("housing windows:", hw, " p-values:", {k: round(v, 3) for k, v in pv.items()})
     print(T.round(3).to_string())
     print("chosen:", T[T["eligible (all p < 0.05)"]].S5.idxmin())
+
+
+if __name__ == "__main__" and sys.argv[1:] == ["real"]:
+    # Robustness only, decided before running: does not change what is adopted.
+    import evaluate_segments as E
+    from scipy.stats import norm
+    CPI = pd.read_csv(ROOT / "birth_order" / "data" / "cpi.csv", parse_dates=["date"]).set_index("date").cpi
+    nominal = HOUSE.copy()
+    real = (nominal / CPI.reindex(nominal.index) * 100).dropna()
+    G = pd.read_csv(OUT / "three_way_grid.csv")
+    w = {p: (int(pick(g).lo), int(pick(g).hi)) for p, g in G.groupby("part")}
+    hw = {"second": tuple(int(v) for v in pick(pd.read_csv(OUT / "housing_grid.csv"))[["lo", "hi"]])}
+    hw.update({p: tuple(int(v) for v in pick(g)[["lo", "hi"]]) for p, g in pd.read_csv(OUT / "housing_grid_first_third.csv").groupby("part")})
+    rows = []
+    for label, series in (("nominal", nominal), ("real", real)):
+        HOUSE = series  # read by house_input at call time; forked workers inherit it
+        for part in ("first", "second", "third"):
+            st = part_with_house(part, w, hw[part]).fit(D[: pd.Timestamp("2023-10-01")])
+            c, se = st.params["house"], st.bse["house"]
+            rows.append(dict(prices=label, part=part, window="%d~%d" % hw[part], coef=c, se=se, p=2 * norm.sf(abs(c / se))))
+    C = pd.DataFrame(rows)
+    print("== fixed windows: housing coefficient (fit to 2023-10)")
+    print(C.round(3).to_string(index=False))
+    with ProcessPoolExecutor(2) as ex:  # HOUSE is now the real series
+        R = pd.DataFrame(list(ex.map(house_job2, [(p, w, h) for p in ("first", "second", "third") for h in HGRID])))
+    R.to_csv(OUT / "housing_grid_real.csv", index=False)
+    print("\n== grid with real prices: chosen window per part (nominal choice in brackets)")
+    for part, g in R.groupby("part"):
+        b = pick(g)
+        top = ", ".join(f"{r.window} {r.normal_mape:.3f}" for r in g.sort_values("normal_mape").head(3).itertuples())
+        print(f"{part}: {b.window} (nominal {hw[part][0]}~{hw[part][1]}); top 3: {top}")
+    E.d = D
+    T = []
+    for label, series in (("nominal", nominal), ("real", real)):
+        HOUSE = series
+        r = E.segs(Split3Any(w, {k: hw[k] for k in ("second", "third")}, label), E.ALL)
+        r["S5"] = np.mean([v for k, v in r.items() if k != "rebound"])
+        T.append(pd.Series(r, name=f"second + third+ housing, {label}"))
+    T = pd.DataFrame(T)[list(E.ALL) + ["S5"]]
+    C.to_csv(OUT / "housing_real_coefs.csv", index=False)
+    T.to_csv(OUT / "housing_real_segments.csv")
+    print("\n== second + third+ housing, fixed windows")
+    print(T.round(2).to_string())
