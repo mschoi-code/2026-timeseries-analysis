@@ -84,9 +84,9 @@ $$c\,\log\Big(\tfrac{1}{L}\sum_{k=a}^{a+L-1} P^{\text{실질}}_{t-k}\Big),\qquad
 - 다음 단계: 시도마다 시작 시점이 다른 지방 정책(예: 충북 출산육아수당 2023, 인천 1억 플러스 아이드림 2024)으로, 시작 + 약 10개월 뒤에 그 시도 출생이 자기 혼인으로 예측한 값보다 다른 시도에 비해 더 늘었는지 확인해요.
 
 ## 한계
-- **여러 번 시험한 문제:** 순위마다 창 18~22개를 시험하고 가장 좋은 것을 골라서, 고른 창의 p와 평시 성적은 조금 낙관적이에요. 이웃 창도 비슷하게 좋고 부호가 모든 순위에서 같다는 점이 우연이 아니라는 근거예요.
+- **격자 선택:** 창을 격자에서 고른 만큼 고른 창의 평시 성적과 p는 약간 낙관적일 수 있어요(팀 0~47 격자도 같음). 이웃 창도 비슷하고 부호가 모든 순위에서 같아서 결과가 한 창에만 기대지는 않아요.
 - **검증 겹침:** 창을 고른 평시 구간이 S5의 5개 구간 중 하나라 S5도 조금 낙관적이에요(팀 `window_0_47months`도 같음). 완전히 따로 둔 시험은 반등기뿐이에요.
-- **순차 선택:** 이전 출생 창을 먼저 고르고, 그 창을 고정한 채 주택 창을 골랐어요. 둘을 함께 찾으면(396개) 여러 번 시험한 문제가 커져요.
+- **순차 선택:** 이전 출생 창을 먼저 고르고, 그 창을 고정한 채 주택 창을 골랐어요. 둘을 함께 찾으면 후보가 396개로 늘어 고른 창이 더 낙관적이 돼요.
 - 둘째의 주택 효과는 창에 따라 p가 0.04~0.07로 경계예요.
 - **차수:** 비교를 위해 팀 차수 (0,1,1)(0,1,1)12를 썼어요. 2005~2015 AIC로는 다른 차수가 조금 더 나아요(`order_select.py`).
 - 셋째 이상 창은 상한(71개월)에서 골라져서 더 긴 시차가 나을 수도 있어요. 둘째→셋째 실제 간격보다 길어서, 두 자녀 엄마 규모의 느린 추세를 함께 잡는 것으로 보여요.
@@ -94,9 +94,10 @@ $$c\,\log\Big(\tfrac{1}{L}\sum_{k=a}^{a+L-1} P^{\text{실질}}_{t-k}\Big),\qquad
 
 ## 실행 (repo root에서)
 ```
-python birth_order/three_way.py grid         # 둘째·셋째 이상 시차 창 격자 (약 1분)
-python birth_order/three_way.py evaluate     # 팀 모델, 2단계 A, 3단계 (약 1분)
-python birth_order/three_way.py real         # 실질 가격 주택 시차 격자 (약 2분, 명목 비교도 함께 출력)
-python birth_order/three_way.py procedure    # 실질 가격 절차: 순위별 p < 0.05, S5 비교 (약 1분)
-python birth_order/evaluate_segments.py      # 2단계 분리 버전들과 정책 현금 (약 1분)
+python birth_order/three_way.py grid           # 둘째·셋째 이상 시차 창 격자 (약 1분)
+python birth_order/three_way.py evaluate       # 팀 모델, 2단계 A, 3단계 (약 1분)
+python birth_order/three_way.py housing_real   # 실질 가격 주택 시차 격자 (약 2분)
+python birth_order/three_way.py procedure      # 순위별 p < 0.05, S5 비교 (약 1분)
+python birth_order/evaluate_segments.py        # 2단계 버전들과 정책 현금 (약 1분)
 ```
+위 순서대로 돌리면 이 README의 결과가 그대로 나와요. 코드의 다른 모드(housing, housing2, structures, real)는 처음 명목 가격 시험이고, `results/`의 해당 파일을 다시 만들 때만 써요.

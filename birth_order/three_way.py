@@ -8,6 +8,9 @@ shifted back by the lag window). Run from the repo root:
     python birth_order/three_way.py structures # housing in none / second+third+ / all parts, windows locked (~2 min)
     python birth_order/three_way.py real       # robustness: CPI-deflated prices, fixed windows and a re-run grid (~5 min)
     python birth_order/three_way.py procedure  # fixed procedure: real prices, per-part grid, keep parts with p < 0.05 (~2 min)
+    python birth_order/three_way.py housing_real  # real-price housing lag grid for every part (writes housing_grid_real.csv, ~2 min)
+Current pipeline: grid -> evaluate -> housing_real -> procedure. The housing / housing2 / structures / real modes are the
+earlier nominal-price runs, kept only so their files in results/ can be regenerated.
 """
 import math
 import sys
@@ -308,6 +311,19 @@ if __name__ == "__main__" and sys.argv[1:] == ["real"]:
     T.to_csv(OUT / "housing_real_segments.csv")
     print("\n== second + third+ housing, fixed windows")
     print(T.round(2).to_string())
+
+
+if __name__ == "__main__" and sys.argv[1:] == ["housing_real"]:
+    CPI = pd.read_csv(ROOT / "birth_order" / "data" / "cpi.csv", parse_dates=["date"]).set_index("date").cpi
+    HOUSE = (HOUSE / CPI.reindex(HOUSE.index) * 100).dropna()  # forked workers inherit the real series
+    G = pd.read_csv(OUT / "three_way_grid.csv")
+    w = {p: (int(pick(g).lo), int(pick(g).hi)) for p, g in G.groupby("part")}
+    with ProcessPoolExecutor(2) as ex:
+        R = pd.DataFrame(list(ex.map(house_job2, [(p, w, h) for p in ("first", "second", "third") for h in HGRID])))
+    R.to_csv(OUT / "housing_grid_real.csv", index=False)
+    for part, g in R.groupby("part"):
+        top = ", ".join(f"{r.window} {r.normal_mape:.3f}" for r in g.sort_values("normal_mape").head(3).itertuples())
+        print(f"{part}: chosen {pick(g).window}; top 3: {top}")
 
 
 if __name__ == "__main__" and sys.argv[1:] == ["procedure"]:
