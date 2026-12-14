@@ -7,6 +7,7 @@ shifted back by the lag window). Run from the repo root:
     python birth_order/three_way.py housing2   # the same grid in the first and third+ equations (~5 min)
     python birth_order/three_way.py structures # housing in none / second+third+ / all parts, windows locked (~2 min)
     python birth_order/three_way.py real       # robustness: CPI-deflated prices, fixed windows and a re-run grid (~5 min)
+    python birth_order/three_way.py procedure  # fixed procedure: real prices, per-part grid, keep parts with p < 0.05 (~2 min)
 """
 import math
 import sys
@@ -307,3 +308,38 @@ if __name__ == "__main__" and sys.argv[1:] == ["real"]:
     T.to_csv(OUT / "housing_real_segments.csv")
     print("\n== second + third+ housing, fixed windows")
     print(T.round(2).to_string())
+
+
+if __name__ == "__main__" and sys.argv[1:] == ["procedure"]:
+    # 1 real prices; 2 per-part lag grid (housing_grid_real.csv); 3 keep housing in a part if p < 0.05 (fit to 2023-10);
+    # 4 adopt if total S5 improves over no housing; 5 read the rebound once.
+    import evaluate_segments as E
+    from scipy.stats import norm
+    CPI = pd.read_csv(ROOT / "birth_order" / "data" / "cpi.csv", parse_dates=["date"]).set_index("date").cpi
+    HOUSE = (HOUSE / CPI.reindex(HOUSE.index) * 100).dropna()
+    G = pd.read_csv(OUT / "three_way_grid.csv")
+    w = {p: (int(pick(g).lo), int(pick(g).hi)) for p, g in G.groupby("part")}
+    R = pd.read_csv(OUT / "housing_grid_real.csv")
+    hw = {p: (int(pick(g).lo), int(pick(g).hi)) for p, g in R.groupby("part")}
+    rows = []
+    for part in ("first", "second", "third"):
+        st = part_with_house(part, w, hw[part]).fit(D[: pd.Timestamp("2023-10-01")])
+        c, se = st.params["house"], st.bse["house"]
+        rows.append(dict(part=part, window="%d~%d" % hw[part], coef=c, se=se, p=2 * norm.sf(abs(c / se))))
+    P = pd.DataFrame(rows)
+    keep = {r.part: hw[r.part] for r in P.itertuples() if r.p < 0.05}
+    print("== step 3: per-part housing (real prices, real-grid windows)")
+    print(P.round(3).to_string(index=False))
+    print("kept:", keep)
+    E.d = D
+    T = []
+    for name, houses in (("none", {}), ("procedure", keep)):
+        r = E.segs(Split3Any(w, houses, name), E.ALL)
+        r["S5"] = np.mean([v for k, v in r.items() if k != "rebound"])
+        T.append(pd.Series(r, name=name))
+    T = pd.DataFrame(T)[list(E.ALL) + ["S5"]]
+    P.to_csv(OUT / "procedure_coefs.csv", index=False)
+    T.to_csv(OUT / "procedure_segments.csv")
+    print("\n== step 4-5")
+    print(T.round(2).to_string())
+    print("adopted:", bool(keep) and T.loc["procedure", "S5"] < T.loc["none", "S5"])
