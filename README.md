@@ -31,7 +31,7 @@
 - `newlywed_decomp/`: 폴더 안의 `README.md` 참고 (`data/` 포함)
 - `sarimax_etc/`: 폴더 안의 `README.md` 참고. 루트의 `data/` 두 파일을 `sarimax_etc/data/raw/`에 복사한 뒤 `src/01_box_jenkins.py`, `src/02_normal_period.py` 순서로 실행
 
-필요 패키지: `numpy`, `pandas`, `statsmodels`, `matplotlib`
+필요 패키지: `numpy`, `pandas`, `statsmodels`, `matplotlib`, `scipy`
 
 ## 팀
 
