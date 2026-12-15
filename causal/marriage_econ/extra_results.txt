@@ -1,0 +1,63 @@
+/usr/local/lib/python3.13/site-packages/statsmodels/tsa/base/tsa_model.py:480: ValueWarning: No frequency information was provided, so inferred frequency MS will be used.
+  self._init_dates(dates, freq)
+/usr/local/lib/python3.13/site-packages/statsmodels/tsa/statespace/mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+/usr/local/lib/python3.13/site-packages/statsmodels/tsa/base/tsa_model.py:480: ValueWarning: No frequency information was provided, so inferred frequency MS will be used.
+  self._init_dates(dates, freq)
+/usr/local/lib/python3.13/site-packages/statsmodels/tsa/base/tsa_model.py:480: ValueWarning: No frequency information was provided, so inferred frequency MS will be used.
+  self._init_dates(dates, freq)
+/usr/local/lib/python3.13/site-packages/statsmodels/tsa/base/tsa_model.py:480: ValueWarning: No frequency information was provided, so inferred frequency MS will be used.
+  self._init_dates(dates, freq)
+/usr/local/lib/python3.13/site-packages/statsmodels/tsa/base/tsa_model.py:480: ValueWarning: No frequency information was provided, so inferred frequency MS will be used.
+  self._init_dates(dates, freq)
+/usr/local/lib/python3.13/site-packages/statsmodels/tsa/base/tsa_model.py:480: ValueWarning: No frequency information was provided, so inferred frequency MS will be used.
+  self._init_dates(dates, freq)
+/usr/local/lib/python3.13/site-packages/statsmodels/tsa/base/tsa_model.py:480: ValueWarning: No frequency information was provided, so inferred frequency MS will be used.
+  self._init_dates(dates, freq)
+/usr/local/lib/python3.13/site-packages/statsmodels/tsa/base/tsa_model.py:480: ValueWarning: No frequency information was provided, so inferred frequency MS will be used.
+  self._init_dates(dates, freq)
+/usr/local/lib/python3.13/site-packages/statsmodels/tsa/base/tsa_model.py:480: ValueWarning: No frequency information was provided, so inferred frequency MS will be used.
+  self._init_dates(dates, freq)
+/usr/local/lib/python3.13/site-packages/statsmodels/tsa/base/tsa_model.py:480: ValueWarning: No frequency information was provided, so inferred frequency MS will be used.
+  self._init_dates(dates, freq)
+/usr/local/lib/python3.13/site-packages/statsmodels/tsa/base/tsa_model.py:480: ValueWarning: No frequency information was provided, so inferred frequency MS will be used.
+  self._init_dates(dates, freq)
+/usr/local/lib/python3.13/site-packages/statsmodels/tsa/base/tsa_model.py:480: ValueWarning: No frequency information was provided, so inferred frequency MS will be used.
+  self._init_dates(dates, freq)
+leap months (share of days): 2006-08 0.26, 2006-09 0.70, 2009-06 0.27, 2009-07 0.68, 2012-04 0.33, 2012-05 0.65, 2014-10 0.26, 2014-11 0.70, 2017-06 0.23, 2017-07 0.71, 2020-05 0.29, 2020-06 0.67, 2023-03 0.32, 2023-04 0.63, 2025-07 0.23, 2025-08 0.71
+
+[UC M0 econ] AIC -523.8, loglik 270.9
+  covid -0.0582 (p=0.040)
+  econ p: rate 0.80, infl 0.48, rhouse 0.47, emp 0.29
+  filtered slope %/yr: 2022-12 -3.7, 2023-06 -3.1, 2023-12 -7.1, 2024-06 +2.0, 2024-12 +5.4, 2025-12 +7.4, 2026-07 +7.6
+  smoothed slope %/yr: 2021-12 -2.9, 2022-12 +0.4, 2023-12 +5.4, 2024-12 +7.3, 2025-12 +7.5
+  top level shocks: 2023-12 +0.90, 2023-03 -0.78, 2006-10 +0.72, 2024-03 +0.70, 2024-01 +0.64
+
+[UC M1 +leap] AIC -526.1, loglik 273.1
+  covid -0.0566 (p=0.046), leap -0.0673 (p=0.014)
+  econ p: rate 0.84, infl 0.67, rhouse 0.51, emp 0.28
+  filtered slope %/yr: 2022-12 -3.9, 2023-06 -2.9, 2023-12 -7.2, 2024-06 +2.0, 2024-12 +5.5, 2025-12 +7.9, 2026-07 +7.6
+  smoothed slope %/yr: 2021-12 -3.1, 2022-12 +0.3, 2023-12 +5.5, 2024-12 +7.6, 2025-12 +7.4
+  top level shocks: 2023-12 +0.89, 2023-03 -0.76, 2024-03 +0.68, 2006-10 +0.67, 2024-01 +0.61
+
+[UC M2 +leap+pop] AIC -524.1, loglik 273.1
+  covid -0.0563 (p=0.052), leap -0.0670 (p=0.015), lpop -0.0409 (p=0.983)
+  econ p: rate 0.84, infl 0.67, rhouse 0.52, emp 0.29
+  filtered slope %/yr: 2022-12 -3.9, 2023-06 -2.8, 2023-12 -7.2, 2024-06 +2.0, 2024-12 +5.5, 2025-12 +7.9, 2026-07 +7.6
+  smoothed slope %/yr: 2021-12 -3.0, 2022-12 +0.3, 2023-12 +5.5, 2024-12 +7.6, 2025-12 +7.4
+  top level shocks: 2023-12 +0.90, 2023-03 -0.76, 2024-03 +0.69, 2006-10 +0.68, 2024-01 +0.61
+
+[UC M3 +leap+pop+policy] AIC -538.3, loglik 284.1
+  covid -0.0940 (p=0.017), leap -0.0654 (p=0.010), lpop -0.1622 (p=0.914), P1_2023_01 -0.0324 (p=0.582), P2_2024_01 +0.1791 (p=0.000), P3_2024_07 +0.0334 (p=0.466), P4_2025_01 +0.1012 (p=0.122)
+  econ p: rate 0.75, infl 0.85, rhouse 0.47, emp 0.45
+  filtered slope %/yr: 2022-12 -4.9, 2023-06 -4.4, 2023-12 -5.8, 2024-06 -5.6, 2024-12 -5.1, 2025-12 -4.1, 2026-07 -1.9
+  smoothed slope %/yr: 2021-12 -4.4, 2022-12 -4.0, 2023-12 -3.4, 2024-12 -2.6, 2025-12 -1.9
+  top level shocks: 2006-10 +0.79, 2023-03 -0.68, 2010-01 +0.62, 2008-07 -0.57, 2006-11 +0.56
+
+[SARIMAX step] AIC -548.2: step2024 +19.2% (p=0.0000)
+
+[SARIMAX step+leap] AIC -550.5: step2024 +19.0% (p=0.0000), leap -0.066 (p=0.0103)
+
+[SARIMAX step+leap+pop] AIC -548.5: step2024 +19.0% (p=0.0000), leap -0.066 (p=0.0104), lpop -0.13 (p=0.925)
+
+[SARIMAX step+leap+pop+econ] AIC -542.7: step2024 +20.2% (p=0.0000), leap -0.065 (p=0.0108), lpop -0.42 (p=0.775)

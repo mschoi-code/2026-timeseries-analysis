@@ -1,0 +1,65 @@
+econ + step 6 {'covid': 0, 'step2024': 0, 'rate': 1, 'infl': 1, 'rhouse': 1, 'emp': 1} DatetimeIndex(['2021-12-01'], dtype='datetime64[us]', name=0, freq=None)
+econ + step 12 {'covid': 0, 'step2024': 0, 'rate': 1, 'infl': 1, 'rhouse': 1, 'emp': 1} DatetimeIndex(['2022-06-01'], dtype='datetime64[us]', name=0, freq=None)
+VIF levels (2006-01~2026-07): rate 4.48, infl 3.25, rhouse 1.90, emp 2.12
+VIF YoY changes (2006-01~2026-07): infl 1.50, d_rate 1.56, d_rhouse 1.20, d_emp 1.24
+corr levels:
+        rate  infl  rhouse   emp
+rate    1.00  0.64   -0.27 -0.43
+infl    0.64  1.00    0.14  0.01
+rhouse -0.27  0.14    1.00 -0.14
+emp    -0.43  0.01   -0.14  1.00
+
+[YoY OLS, econ lag 6m, fit 2006-2019] R2=0.024, n=162
+           coef     se      p
+const    -4.750  1.626  0.003
+infl      0.883  0.750  0.239
+d_rate   -1.691  1.024  0.099
+d_rhouse  0.333  0.227  0.142
+d_emp     0.508  0.856  0.553
+  2023: actual marriage YoY +0.8%, econ-predicted -5.3%
+  2024: actual marriage YoY +13.9%, econ-predicted -3.7%
+  2025: actual marriage YoY +7.9%, econ-predicted -3.4%
+  2026: actual marriage YoY +5.9%, econ-predicted -3.6%
+  full 2006-2026 + covid dummy: R2=0.132; infl +1.440 (p=0.110), d_rate -0.839 (p=0.579), d_rhouse +0.046 (p=0.799), d_emp +1.505 (p=0.133)
+
+[YoY OLS, econ lag 0m, fit 2006-2019] R2=0.195, n=168
+           coef     se      p
+const    -6.669  1.237  0.000
+infl      1.161  0.534  0.030
+d_rate   -3.823  1.112  0.001
+d_rhouse  1.231  0.243  0.000
+d_emp     1.861  1.037  0.073
+  2023: actual marriage YoY +0.8%, econ-predicted -19.0%
+  2024: actual marriage YoY +13.9%, econ-predicted -4.6%
+  2025: actual marriage YoY +7.9%, econ-predicted -7.2%
+  2026: actual marriage YoY +5.9%, econ-predicted -5.3%
+  full 2006-2026 + covid dummy: R2=0.137; infl +1.363 (p=0.108), d_rate +1.030 (p=0.574), d_rhouse +0.062 (p=0.764), d_emp +0.862 (p=0.356)
+
+[YoY OLS, econ lag 12m, fit 2006-2019] R2=0.097, n=156
+           coef     se      p
+const    -5.768  1.615  0.000
+infl      1.302  0.644  0.043
+d_rate   -3.949  0.991  0.000
+d_rhouse  0.233  0.211  0.270
+d_emp    -1.225  0.671  0.068
+  2023: actual marriage YoY +0.2%, econ-predicted -7.7%
+  2024: actual marriage YoY +13.9%, econ-predicted -6.5%
+  2025: actual marriage YoY +7.9%, econ-predicted -2.1%
+  2026: actual marriage YoY +5.9%, econ-predicted -4.1%
+  full 2006-2026 + covid dummy: R2=0.127; infl +1.725 (p=0.040), d_rate -2.230 (p=0.064), d_rhouse -0.200 (p=0.502), d_emp +0.280 (p=0.815)
+
+[SARIMAX log marriages (0,1,1)(0,1,1)12, step only] AIC -548.2
+  covid -0.0758 (p=0.003), step2024 +0.1759 (p=0.000)
+  step2024 effect = +19.2%
+
+[SARIMAX log marriages (0,1,1)(0,1,1)12, econ + step, econ lag 6m] AIC -542.4
+  covid -0.0807 (p=0.006), step2024 +0.1843 (p=0.000), rate +0.0088 (p=0.649), infl -0.0032 (p=0.701), rhouse +0.0027 (p=0.282), emp +0.0028 (p=0.760)
+  step2024 effect = +20.2%
+
+[SARIMAX log marriages (0,1,1)(0,1,1)12, econ + step, econ lag 0m] AIC -543.5
+  covid -0.1128 (p=0.003), step2024 +0.1834 (p=0.000), rate -0.0002 (p=0.990), infl +0.0020 (p=0.821), rhouse +0.0043 (p=0.120), emp -0.0025 (p=0.821)
+  step2024 effect = +20.1%
+
+[SARIMAX log marriages (0,1,1)(0,1,1)12, econ + step, econ lag 12m] AIC -550.0
+  covid -0.1096 (p=0.000), step2024 +0.1972 (p=0.000), rate -0.0300 (p=0.109), infl -0.0114 (p=0.122), rhouse +0.0036 (p=0.114), emp +0.0009 (p=0.916)
+  step2024 effect = +21.8%
