@@ -1,0 +1,18 @@
+VIX monthly mean: 2018 16.7, 2019 15.4, 2020 29.1, 2021 19.7, 2022 25.6, 2023 16.8, 2024 15.5, 2025 19.0, 2026 18.9
+VIF levels incl. VIX: rate 4.52, infl 3.30, rhouse 1.95, emp 2.13, vix 1.23
+corr(vix, others): rate +0.30, infl +0.35, rhouse +0.20, emp -0.19
+[YoY OLS VIX only, lag 0] lvix coef -0.007 (p=0.832), R2 0.001; 2024 actual +13.9% vs predicted -1.8%
+[YoY OLS econ+VIX, lag 0] lvix coef -0.053 (p=0.008), R2 0.224; 2024 actual +13.9% vs predicted -3.4%
+[YoY OLS VIX only, lag 6] lvix coef -0.004 (p=0.880), R2 0.000; 2024 actual +13.9% vs predicted -1.8%
+[YoY OLS econ+VIX, lag 6] lvix coef -0.027 (p=0.206), R2 0.032; 2024 actual +13.9% vs predicted -2.7%
+[YoY OLS VIX only, lag 12] lvix coef -0.003 (p=0.916), R2 0.000; 2024 actual +13.9% vs predicted -1.8%
+[YoY OLS econ+VIX, lag 12] lvix coef -0.042 (p=0.063), R2 0.115; 2024 actual +13.9% vs predicted -5.9%
+[SARIMAX step+VIX, lag 0] lvix +0.0171 (p=0.400), step2024 +19.6% (p=0.0000)
+[SARIMAX step+econ+VIX, lag 0] lvix +0.0210 (p=0.326), step2024 +20.5% (p=0.0000)
+[Kalman econ+VIX, lag 0] lvix +0.0129 (p=0.571); filtered slope 2023-12 -4.7, 2024-12 +6.7
+[SARIMAX step+VIX, lag 6] lvix +0.0158 (p=0.344), step2024 +19.8% (p=0.0000)
+[SARIMAX step+econ+VIX, lag 6] lvix +0.0122 (p=0.481), step2024 +20.5% (p=0.0000)
+[Kalman econ+VIX, lag 6] lvix +0.0048 (p=0.785); filtered slope 2023-12 -7.1, 2024-12 +5.4
+[SARIMAX step+VIX, lag 12] lvix -0.0231 (p=0.262), step2024 +17.9% (p=0.0001)
+[SARIMAX step+econ+VIX, lag 12] lvix -0.0218 (p=0.278), step2024 +20.6% (p=0.0001)
+[Kalman econ+VIX, lag 12] lvix -0.0381 (p=0.039); filtered slope 2023-12 -3.4, 2024-12 +3.9

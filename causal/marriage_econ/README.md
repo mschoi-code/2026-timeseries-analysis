@@ -36,3 +36,10 @@ python causal/marriage_econ/extra.py    data/월간_인구동향_출생_혼인.c
 ## 한계
 - 전국 한 계열이라 2024-01에 일어난 다른 변화와 정책을 구분하지 못함 (계단은 "정책 시점과 일치"까지만 말할 수 있음).
 - 정책 날짜는 보도 기준. 경제 변수는 최신 개정값.
+
+## VIX (미국 변동성 지수, "공포지수") 추가 (`vix.py`, `vix_results.txt`)
+- 자료: `data/vix_daily.csv` (CBOE VIX 일별 종가, GitHub datasets/finance-vix), 월평균 사용
+- 실행: `python causal/marriage_econ/vix.py data/월간_인구동향_출생_혼인.csv causal/marriage_econ/data causal/marriage_econ/data/vix_daily.csv`
+- VIX 단독으로는 혼인 증가율과 관계없음 (p .83~.92, R² ≈ 0). 경제 변수와 함께 넣으면 음(−)의 방향(공포↑ → 혼인↓)이 일부 시차에서 유의 (YoY 0개월 p=.008, 칼만 12개월 p=.039)지만 크기가 작음.
+- 2022→2024 VIX가 25.6 → 15.5로 내려간 몫은 혼인 약 +2% 수준. 2024-01 계단은 VIX를 넣어도 +17.9~20.6% (p<.001)로 그대로.
+- VIF: VIX 1.23 (다른 변수와 상관 |r| ≤ .35).
