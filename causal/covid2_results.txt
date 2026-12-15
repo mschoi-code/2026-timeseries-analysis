@@ -1,0 +1,50 @@
+STL marr pre: trend -6.1%/yr, seasonal amplitude(max-min) 54.9%, remainder sd 5.31%
+STL marr covid: trend -4.1%/yr, seasonal amplitude(max-min) 41.0%, remainder sd 4.69%
+STL marr post: trend +7.4%/yr, seasonal amplitude(max-min) 32.7%, remainder sd 6.05%
+STL birth pre: trend -8.5%/yr, seasonal amplitude(max-min) 26.4%, remainder sd 1.86%
+STL birth covid: trend -5.1%/yr, seasonal amplitude(max-min) 29.1%, remainder sd 2.35%
+STL birth post: trend +5.8%/yr, seasonal amplitude(max-min) 30.7%, remainder sd 2.76%
+BP marr k=1: BIC=-1063.4, breaks=2020-04
+BP marr k=2: BIC=-1119.0, breaks=2015-03, 2022-01
+BP marr k=3: BIC=-1147.3, breaks=2013-05, 2020-04, 2024-01
+BP marr k=4: BIC=-1144.0, breaks=2013-05, 2020-04, 2022-07, 2024-01
+BP marr best k by BIC=3: 2013-05, 2020-04, 2024-01
+Chow marr at 2020-02: F=147.9, p=8.23e-40
+Chow marr at 2024-01: F=165.5, p=9.55e-43
+BP birth k=1: BIC=-1089.5, breaks=2023-07
+BP birth k=2: BIC=-1328.3, breaks=2016-10, 2023-09
+BP birth k=3: BIC=-1353.2, breaks=2013-02, 2016-10, 2023-09
+BP birth k=4: BIC=-1382.7, breaks=2013-02, 2015-03, 2020-12, 2023-09
+BP birth best k by BIC=4: 2013-02, 2015-03, 2020-12, 2023-09
+Chow birth at 2020-02: F=80.5, p=3.33e-26
+Chow birth at 2024-01: F=118.3, p=2.29e-34
+rollVAR 10y window ending 2012-12: peak lag 9.0m, cum24 0.102, granger p 0.00014
+rollVAR 10y window ending 2013-06: peak lag 9.0m, cum24 0.118, granger p 6.22e-06
+rollVAR 10y window ending 2013-12: peak lag 9.0m, cum24 0.111, granger p 6.8e-07
+rollVAR 10y window ending 2014-06: peak lag 9.0m, cum24 0.117, granger p 5.53e-08
+rollVAR 10y window ending 2014-12: peak lag 9.0m, cum24 0.143, granger p 1.69e-09
+rollVAR 10y window ending 2015-06: peak lag 9.0m, cum24 0.067, granger p 7.06e-11
+rollVAR 10y window ending 2015-12: peak lag 9.0m, cum24 0.073, granger p 8.11e-09
+rollVAR 10y window ending 2016-06: peak lag 9.0m, cum24 0.072, granger p 1.04e-07
+rollVAR 10y window ending 2016-12: peak lag 9.0m, cum24 0.054, granger p 2.42e-07
+rollVAR 10y window ending 2017-06: peak lag 9.0m, cum24 0.078, granger p 1.71e-06
+rollVAR 10y window ending 2017-12: peak lag 9.0m, cum24 0.120, granger p 3.86e-06
+rollVAR 10y window ending 2018-06: peak lag 9.0m, cum24 0.121, granger p 0.000175
+rollVAR 10y window ending 2018-12: peak lag 9.0m, cum24 0.129, granger p 0.000147
+rollVAR 10y window ending 2019-06: peak lag 9.0m, cum24 0.150, granger p 0.000204
+rollVAR 10y window ending 2019-12: peak lag 9.0m, cum24 0.093, granger p 0.00654
+rollVAR 10y window ending 2020-06: peak lag 9.0m, cum24 0.124, granger p 0.0032
+rollVAR 10y window ending 2020-12: peak lag 6.0m, cum24 0.114, granger p 0.00104
+rollVAR 10y window ending 2021-06: peak lag 6.0m, cum24 0.011, granger p 0.000579
+rollVAR 10y window ending 2021-12: peak lag 3.0m, cum24 0.048, granger p 0.00324
+rollVAR 10y window ending 2022-06: peak lag 9.0m, cum24 0.030, granger p 0.0147
+rollVAR 10y window ending 2022-12: peak lag 6.0m, cum24 0.029, granger p 0.0482
+rollVAR 10y window ending 2023-06: peak lag 6.0m, cum24 -0.063, granger p 0.074
+rollVAR 10y window ending 2023-12: peak lag 20.0m, cum24 -0.052, granger p 0.134
+rollVAR 10y window ending 2024-06: peak lag 3.0m, cum24 0.007, granger p 0.222
+rollVAR 10y window ending 2024-12: peak lag 20.0m, cum24 0.299, granger p 0.128
+rollVAR 10y window ending 2025-06: peak lag 6.0m, cum24 0.171, granger p 0.0675
+rollVAR 10y window ending 2025-12: peak lag 6.0m, cum24 0.185, granger p 0.0729
+rollVAR 10y window ending 2026-06: peak lag 6.0m, cum24 0.191, granger p 0.0645
+VAR 2010-2019: peak lag 9m (value 0.0138), cum24 0.093, granger p 0.00654
+VAR 2016-2026: peak lag 6m (value 0.0157), cum24 0.200, granger p 0.0627

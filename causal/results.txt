@@ -1,0 +1,33 @@
+ADF p (marr yoy log growth): 0.3626
+ADF p (birth yoy log growth): 0.1723
+VAR lag by AIC: 24, BIC: 3
+Granger marr->birth (VAR p=24): F=2.839, p=1.133e-05
+Granger birth->marr (VAR p=24): F=0.877, p=0.6347
+  pairwise marr->birth lag 3: F=7.427, p=8.094e-05
+  pairwise marr->birth lag 6: F=6.401, p=2.329e-06
+  pairwise marr->birth lag 12: F=4.208, p=4.198e-06
+  pairwise marr->birth lag 18: F=3.569, p=2.749e-06
+  pairwise marr->birth lag 24: F=2.839, p=2.584e-05
+IRF marr->birth: peak at month 23, value 0.0145 (se 0.0039)
+IRF birth->marr: peak at month 3, value 0.0112 (se 0.0048)
+ITS [trend+month]: level change=0.0551 (p=0.006693, ~5.7%), slope change/month=0.01489 (p=6.227e-137), pre-trend/month=-0.00676
+ITS [+ log marriage lag12]: level change=0.0575 (p=0.001723, ~5.9%), slope change/month=0.01595 (p=1.597e-83), pre-trend/month=-0.00719
+ITS cumulative births above counterfactual since 2024-01: 161,119 (32.1%)
+  event q-8: +0.0660 (se 0.0151, p=1.23e-05)
+  event q-7: +0.0208 (se 0.0164, p=0.204)
+  event q-6: +0.0922 (se 0.0202, p=4.84e-06)
+  event q-5: +0.0513 (se 0.0202, p=0.011)
+  event q-4: +0.0946 (se 0.0185, p=3.36e-07)
+  event q-3: +0.0401 (se 0.0194, p=0.0387)
+  event q-2: +0.0571 (se 0.0220, p=0.00928)
+  event q+0: +0.1194 (se 0.0217, p=3.53e-08)
+  event q+1: +0.1390 (se 0.0232, p=2.15e-09)
+  event q+2: +0.2207 (se 0.0248, p=6.3e-19)
+  event q+3: +0.2827 (se 0.0243, p=2.63e-31)
+  event q+4: +0.2811 (se 0.0256, p=3.82e-28)
+  event q+5: +0.2993 (se 0.0264, p=6.67e-30)
+  event q+6: +0.3701 (se 0.0284, p=9e-39)
+  event q+7: +0.4200 (se 0.0282, p=4.92e-50)
+  event q+8: +0.5084 (se 0.0285, p=3.5e-71)
+  event q+9: +0.5333 (se 0.0299, p=2.38e-71)
+  event q+10: +0.5664 (se 0.0313, p=3.61e-73)
