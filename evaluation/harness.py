@@ -72,11 +72,12 @@ def _forecast(model, state, data, o, lag):
     return f, seen
 
 
-def evaluate(models, lag=2, data=None):
-    """Return (per-origin rows, per-horizon rows, summary) for normal and rebound periods."""
+def evaluate(models, lag=2, data=None, paths=False):
+    """Return (per-origin rows, per-horizon rows, summary) for normal and rebound periods.
+    paths=True appends a 4th table: one row per forecast (name, period, origin, target, h, forecast, actual)."""
     data = load() if data is None else data
     actual = data.births
-    rows, hrows = [], []
+    rows, hrows, prows = [], [], []
     for model in models:
         for period, origins in (("normal", NORMAL), ("rebound", REBOUND)):
             state = None
@@ -87,9 +88,12 @@ def evaluate(models, lag=2, data=None):
                 rows.append(dict(name=model.name, period=period, **_score(f, actual, o)))
                 hrows += [dict(name=model.name, period=period, o=o, h=h, ape=float(abs(v / actual[t] - 1) * 100))
                           for h, (t, v) in enumerate(f.items(), 1)]
+                prows += [dict(name=model.name, period=period, origin=o, target=t, h=h, forecast=float(v), actual=float(actual[t]))
+                          for h, (t, v) in enumerate(f.items(), 1)]
     by_origin, by_h = pd.DataFrame(rows), pd.DataFrame(hrows)
     summary = by_origin.groupby(["name", "period"], sort=False)[["mape", "rmse", "bias", "ape12"]].mean().reset_index()
-    return by_origin, by_h, summary.assign(lag=lag)
+    out = by_origin, by_h, summary.assign(lag=lag)
+    return out + (pd.DataFrame(prows),) if paths else out
 
 
 def table(summary):
