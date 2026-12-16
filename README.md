@@ -20,6 +20,7 @@
 | `birth_order/` | 출생순위(첫째·둘째·셋째) 분리 SARIMAX와 외생 변수 시험: 실질 주택 가격·정책 현금 (`birth_order/README.md`) |
 | `analysis/` | 혼인 시차 분석 E32~E86, 최종 모델(혼인 0~47 + 여성 30~34)과 발표용 그림 (`analysis/README.md`) |
 | `global_e55/` | 고차원 입력 ridge·LSTM·Transformer 비교 (E55, 전국·시도 패널) |
+| `causal/` | 원인 분석: 그랜저 인과·IRF, 단절 시계열(ITS), 이벤트 스터디, 코로나 기간, 혼인 원인(경제·VIX·정책) (`causal/README.md`, `causal/SUMMARY.md`) |
 | `window_0_47months/` | 혼인 창을 평시 성적만으로 골라도 0~47개월이 나오는지 확인 |
 | `official_compare/` | 통계청 장래인구추계(2023.12)와 주 모델 비교 (7월~6월 연간 기준) |
 | `evaluation/` | 공통 평가 함수: 모든 모델을 같은 기준점·공표 지연·지표로 평가 (`evaluation/README.md`) |
@@ -45,6 +46,7 @@
 - `birth_order/`: 저장소 루트에서 `python birth_order/three_way.py grid` → `evaluate` → `housing_real` → `procedure` (월별 집계 포함, MDIS 원자료 불필요. 자세한 내용은 `birth_order/README.md`)
 - `analysis/`: 저장소 루트에서 `python analysis/build_comparison.py` (`analysis/README.md` 참고)
 - `global_e55/`: 저장소 루트에서 `python -I global_e55/run_e55.py` (`--table`로 저장된 결과 표만 출력)
+- `causal/`: `causal/README.md` 참고 (`python3 causal/run.py <csv> <출력폴더>`)
 - `sarimax_etc/`: 폴더 안의 `README.md` 참고. 루트의 `data/` 두 파일을 `sarimax_etc/data/raw/`에 복사한 뒤 `src/01_box_jenkins.py`, `src/02_normal_period.py` 순서로 실행
 
 필요 패키지: `numpy`, `pandas`, `statsmodels`, `matplotlib`, `scikit-learn`, `scipy`, `torch` (`lstm/`·`timesfm_e45/`만), `timesfm` 3.0.2 (`timesfm_e45/`만)
