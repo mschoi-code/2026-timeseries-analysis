@@ -9,7 +9,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parents[1] / "src"))  # appended last: scripts run with python -I
-from common import RAW, REBOUND_END, REP, fit, load_monthly, weekdays, women_30_34  # noqa: E402
+from common import DATA, REBOUND_END, REP, fit, load_monthly, weekdays, women_30_34  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from scipy import stats  # noqa: E402
@@ -83,6 +83,9 @@ def frames(model, o, months=12):
     kind = model.get("kind")
     if kind == "win":
         cols["marr"] = window(model["lo"], model["hi"], extend_marr(known_to, end)).reindex(idx)
+    elif kind == "wins":  # several windows as separate terms (E41)
+        for lo, hi in model["wins"]:
+            cols[f"marr{lo}"] = window(lo, hi, extend_marr(known_to, end)).reindex(idx)
     elif kind == "almon":
         for k, v in almon(model["lo"], model["hi"], 2, extend_marr(known_to, end)).items():
             cols[k] = v.reindex(idx)
@@ -205,9 +208,9 @@ def block_lags():
     return pd.DataFrame(rows), pd.DataFrame(shapes)
 
 
-def scenarios(lo, hi, women=True, calendar=True):
+def scenarios(lo, hi, women=True, calendar=True, rates=(("hold", 0.0), ("decline", -0.05))):
     """Marriage rate (hold, -5%/year) x population (projected, frozen at 2026-07), refit through 2026-07."""
-    p = pd.read_csv(RAW / "성_및_연령별_추계인구_1세별_5세별_전국.csv", header=None, dtype=str)
+    p = pd.read_csv(DATA / "성_및_연령별_추계인구_1세별_5세별_전국.csv", header=None, dtype=str)
     years = p.iloc[2, 1:].astype(int).values
     P = p.iloc[3:].set_index(0)
     grp = lambda g: pd.Series(P.loc[g].astype(float).values, index=pd.to_datetime([f"{yr}-07-01" for yr in years]))
@@ -220,7 +223,7 @@ def scenarios(lo, hi, women=True, calendar=True):
     out, coef = [], []
     for d, spec in (("d=1", D1), ("d=0", D0)):
         base = None
-        for rname, g in (("hold", 0.0), ("decline", -0.05)):
+        for rname, g in rates:
             for pname, frozen in (("projected", False), ("frozen", True)):
                 ext = m.marr.copy()
                 for i, t in enumerate(fut_m):

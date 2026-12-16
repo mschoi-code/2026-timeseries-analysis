@@ -2,6 +2,10 @@
 
 시계열데이터분석및실습 Team 21 프로젝트: 혼인 시차를 반영한 한국 월별 출생아 수 반등 예측
 
+## 최종 결과
+
+최종 모델은 SARIMAX d=1 (0,1,1)(0,1,1)₁₂ + 혼인 0~47개월 창 + 여성 30~34세다. 반등기 MAPE 5.28%, 6구간 평균 3.90%이고, 학습 뒤 공표된 2026-09 실적을 −2.3% 오차로 맞혔다(80% 구간 안). 모델별 성적, 진짜 test, 모델 효과·시나리오 효과, 발표용 그림은 [`analysis/README.md`의 최종 결과](analysis/README.md#최종-결과-e86-2026-12-12)에 있다.
+
 ## 폴더 구성
 
 | 폴더 | 내용 |
@@ -11,7 +15,7 @@
 | `var/` | VAR / VARX (출생 + 혼인 공동 예측) |
 | `sarimax_etc/` | SARIMA / SARIMAX 및 추가 실험 |
 | `newlywed_decomp/` | 신혼부부 이혼·재혼 보정, 출생 5요인 분해 (중간발표 2.1~2.4) |
-| `timesfm_e45/` | TimesFM 사전학습 모델 비교 (E45, `timesfm_e45/README.md`) |
+필요 패키지: `numpy`, `pandas`, `statsmodels`, `matplotlib`, `scikit-learn`, `scipy`, `torch` (`lstm/`·`timesfm_e45/`만), `timesfm` 3.0.2 (`timesfm_e45/`만)
 | `window_0_47months/` | 혼인 창을 평시 성적만으로 골라도 0~47개월이 나오는지 확인 |
 | `official_compare/` | 통계청 장래인구추계(2023.12)와 주 모델 비교 (7월~6월 연간 기준) |
 | `evaluation/` | 공통 평가 함수: 모든 모델을 같은 기준점·공표 지연·지표로 평가 (`evaluation/README.md`) |
@@ -36,7 +40,7 @@
 - `official_compare/`: 저장소 루트에서 `python official_compare/compare_official.py`
 - `sarimax_etc/`: 폴더 안의 `README.md` 참고. 루트의 `data/` 두 파일을 `sarimax_etc/data/raw/`에 복사한 뒤 `src/01_box_jenkins.py`, `src/02_normal_period.py` 순서로 실행
 
-필요 패키지: `numpy`, `pandas`, `statsmodels`, `matplotlib`, `scikit-learn`, `timesfm` 3.0.2 (`timesfm_e45/`만, `torch` 필요)
+필요 패키지: `numpy`, `pandas`, `statsmodels`, `matplotlib`, `scikit-learn`, `scipy`, `torch` (`lstm/`·`timesfm_e45/`만), `timesfm` 3.0.2 (`timesfm_e45/`만)
 
 ## 팀
 
