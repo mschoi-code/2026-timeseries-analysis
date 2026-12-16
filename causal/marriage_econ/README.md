@@ -43,3 +43,8 @@ python causal/marriage_econ/extra.py    data/월간_인구동향_출생_혼인.c
 - VIX 단독으로는 혼인 증가율과 관계없음 (p .83~.92, R² ≈ 0). 경제 변수와 함께 넣으면 음(−)의 방향(공포↑ → 혼인↓)이 일부 시차에서 유의 (YoY 0개월 p=.008, 칼만 12개월 p=.039)지만 크기가 작음.
 - 2022→2024 VIX가 25.6 → 15.5로 내려간 몫은 혼인 약 +2% 수준. 2024-01 계단은 VIX를 넣어도 +17.9~20.6% (p<.001)로 그대로.
 - VIF: VIX 1.23 (다른 변수와 상관 |r| ≤ .35).
+
+## 발표용 그림 (`deck_figs.py`)
+- `extra.py`가 칼만 필터 추세 기울기를 `_fs_M0.csv`(계단 없음)~`_fs_M3.csv`(정책 계단 포함)로 저장하고, `deck_figs.py`가 이를 읽어 `causal/slides/fig2_exclude.png`, `fig3_national_kalman.png`를 만든다.
+- 실행: `python causal/marriage_econ/deck_figs.py data/월간_인구동향_출생_혼인.csv causal/marriage_econ/data <font_dir> causal/marriage_econ` 후 그림을 `causal/slides/`로 옮긴다.
+- 계단 포함 모형의 추세 기울기(반년 평균): 2024 상반기 −5.6% → 2025 상반기 −5.3% → 2026 상반기 −3.1% → 2026-07 −1.9%. 아직 0 아래라 "감소 폭이 줄고 있다"까지만 말할 수 있다.

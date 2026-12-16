@@ -47,7 +47,7 @@ for name,parts in specs.items():
     R.append("  filtered slope %/yr: "+", ".join(f"{t} {fs.loc[t].iloc[0]:+.1f}" for t in ["2022-12","2023-06","2023-12","2024-06","2024-12","2025-12"])+f", 2026-07 {fs.iloc[-1]:+.1f}")
     R.append("  smoothed slope %/yr: "+", ".join(f"{t} {ss.loc[t].iloc[0]:+.1f}" for t in ["2021-12","2022-12","2023-12","2024-12","2025-12"]))
     R.append("  top level shocks: "+", ".join(f"{t:%Y-%m} {aux[t]:+.2f}" for t in aux.abs().sort_values(ascending=False).head(5).index))
-    res[name]=fs
+    res[name]=fs; fs.to_csv(out+"/_fs_"+name.split()[0]+".csv")
 # SARIMAX step test with leap & pop
 step=pd.Series((idx>='2024-01').astype(float),index=idx,name="step2024")
 for name,parts in [("step",[cov,step]),("step+leap",[cov,step,leap]),("step+leap+pop",[cov,step,leap,pop]),("step+leap+pop+econ",[cov,step,leap,pop,econ])]:
