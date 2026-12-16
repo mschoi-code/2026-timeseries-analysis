@@ -1,0 +1,16 @@
+marr pre 2015-01~2020-01: actual/trend-1 = +0.1%, cumulative gap +1,749
+marr covid 2020-02~2022-12: actual/trend-1 = -7.0%, cumulative gap -43,333
+marr post 2023-01~2026-07: actual/trend-1 = +26.2%, cumulative gap +166,659
+marr pre trend: -5.7%/yr
+birth pre 2015-01~2020-01: actual/trend-1 = +0.0%, cumulative gap +474
+birth covid 2020-02~2022-12: actual/trend-1 = +5.3%, cumulative gap +37,815
+birth post 2023-01~2026-07: actual/trend-1 = +37.1%, cumulative gap +241,543
+birth pre trend: -9.6%/yr
+annual (k): 2015: B 438.4 (+nan%), M 302.8 (+nan%); 2016: B 406.2 (-7.3%), M 281.6 (-7.0%); 2017: B 357.8 (-11.9%), M 264.5 (-6.1%); 2018: B 326.8 (-8.7%), M 257.6 (-2.6%); 2019: B 302.7 (-7.4%), M 239.2 (-7.2%); 2020: B 272.3 (-10.0%), M 213.5 (-10.7%); 2021: B 260.6 (-4.3%), M 192.5 (-9.8%); 2022: B 249.2 (-4.4%), M 191.7 (-0.4%); 2023: B 230.0 (-7.7%), M 193.7 (+1.0%); 2024: B 238.3 (+3.6%), M 222.4 (+14.8%); 2025: B 254.3 (+6.7%), M 240.3 (+8.1%)
+elasticity pre 2010-2019: beta=0.373 (se 0.341, p=0.275), R2=0.03, n=120; best single lag corr=6m
+elasticity covid 2020-2022: beta=-0.488 (se 0.237, p=0.039), R2=0.11, n=36; best single lag corr=0m
+elasticity post 2023-2026: beta=0.734 (se 0.282, p=0.00931), R2=0.28, n=43; best single lag corr=20m
+rolling corr (Dec): 2008: 0.09, 2009: 0.24, 2010: -0.06, 2011: -0.05, 2012: -0.26, 2013: 0.18, 2014: 0.17, 2015: -0.03, 2016: -0.04, 2017: 0.04, 2018: 0.06, 2019: 0.16, 2020: 0.32, 2021: 0.05, 2022: -0.15, 2023: -0.45, 2024: -0.31, 2025: 0.03
+marr seasonal share pre: max 12월 10.5%, min 9월 6.3%, spread 4.2
+marr seasonal share covid: max 12월 10.4%, min 9월 7.4%, spread 3.0
+marr seasonal share post: max 12월 9.8%, min 9월 7.0%, spread 2.8
