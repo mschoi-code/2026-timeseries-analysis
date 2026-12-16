@@ -2,6 +2,10 @@
 
 시계열데이터분석및실습 Team 21 프로젝트: 혼인 시차를 반영한 한국 월별 출생아 수 반등 예측
 
+## 최종 결과
+
+최종 모델은 SARIMAX d=1 (0,1,1)(0,1,1)₁₂ + 혼인 0~47개월 창 + 여성 30~34세다. 반등기 MAPE 5.28%, 6구간 평균 3.90%이고, 학습 뒤 공표된 2026-09 실적을 −2.3% 오차로 맞혔다(80% 구간 안). 모델별 성적, 진짜 test, 모델 효과·시나리오 효과, 발표용 그림은 [`analysis/README.md`의 최종 결과](analysis/README.md#최종-결과-e86-2026-12-12)에 있다.
+
 ## 폴더 구성
 
 | 폴더 | 내용 |
@@ -36,7 +40,7 @@
 - `official_compare/`: 저장소 루트에서 `python official_compare/compare_official.py`
 - `sarimax_etc/`: 폴더 안의 `README.md` 참고. 루트의 `data/` 두 파일을 `sarimax_etc/data/raw/`에 복사한 뒤 `src/01_box_jenkins.py`, `src/02_normal_period.py` 순서로 실행
 
-필요 패키지: `numpy`, `pandas`, `statsmodels`, `matplotlib`, `scikit-learn`, `torch` (`lstm/`만)
+필요 패키지: `numpy`, `pandas`, `statsmodels`, `matplotlib`, `scikit-learn`, `scipy`, `torch` (`lstm/`만)
 
 ## 팀
 

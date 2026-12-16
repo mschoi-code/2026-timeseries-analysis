@@ -15,6 +15,12 @@ DELAY=2 python var_model.py            # mac / linux
 $env:DELAY=2; python var_model.py      # Windows PowerShell (Remove-Item Env:DELAY to reset)
 ```
 
+Shared evaluation harness (`evaluation/harness.py`), run from the repo root:
+```bash
+python var/harness_var.py   # VAR(11) vs seasonal naive, lag 2 and lag 0
+```
+Gives the same numbers as `var_model.py`: MAPE 5.88 / 8.20 (lag 2), 4.02 / 6.63 (lag 0).
+
 ## Data (raw/)
 | file | source | used as |
 |---|---|---|
