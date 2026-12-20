@@ -1,0 +1,21 @@
+cell,mape normal,mape rebound,wins rebound,signal
+SARIMA,3.96,9.52,0,False
+lstm all national,6.48,11.15,0,False
+lstm all panel,6.43,11.94,0,False
+lstm births national,7.68,12.28,0,False
+lstm births panel,6.85,12.36,0,False
+lstm marr national,7.83,11.38,0,False
+lstm marr panel,7.0,11.29,0,False
+newlywed 9~32,4.57,6.0,0,False
+ridge all national,5.62,9.25,4,False
+ridge all panel,4.74,7.97,1,False
+ridge births national,6.46,12.47,0,False
+ridge births panel,6.63,10.86,0,False
+ridge marr national,7.27,11.82,0,False
+ridge marr panel,7.51,10.45,0,False
+tf all national,6.82,11.42,0,False
+tf all panel,7.02,11.85,0,False
+tf births national,7.56,12.02,0,False
+tf births panel,7.07,11.54,0,False
+tf marr national,7.16,11.28,0,False
+tf marr panel,7.23,11.25,0,False
